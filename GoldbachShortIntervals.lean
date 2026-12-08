@@ -1,4 +1,3 @@
 module
 
-public import Challenge
-public import Solution
+public import GoldbachShortIntervals.Defs

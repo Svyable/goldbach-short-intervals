@@ -1,7 +1,7 @@
 module
 
 public import Mathlib
-public import Challenge
+public import GoldbachShortIntervals.Defs
 
 /-!
 # Solution — Goldbach numbers in short intervals, constant 123
@@ -235,7 +235,7 @@ theorem assembly_contradiction
     exact (Real.lt_log_iff_exp_lt hxpos).mpr hexp
   have hlogpos : (0:ℝ) < Real.log x := by linarith
   have hlog2sq : (1:ℝ) < (Real.log x) ^ 2 := by
-    have h := pow_lt_pow_left₀ hlog1 hlogpos.le (two_ne_zero)
+    have h := pow_lt_pow_left₀ hlog1 (by norm_num : (0:ℝ) ≤ 1) (two_ne_zero)
     simpa using h
   set δ : ℝ := (122.75 * (Real.log x) ^ 2) / (2 * x) with hδ
   have hδpos : (0:ℝ) < δ := by
