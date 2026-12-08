@@ -57,6 +57,8 @@ unconditional theorem: do not present `goldbach_of_selberg` as such.
 open Chebyshev
 open MeasureTheory
 
+@[expose] public section
+
 /-- Selberg integral `J_θ(x, δ)` (Chirre–Hagen (1.1)), with Mathlib's
 `Chebyshev.theta`. -/
 noncomputable def selbergIntegralTheta (x δ : ℝ) : ℝ :=

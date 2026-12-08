@@ -2,6 +2,8 @@ module
 
 public import Mathlib
 
+@[expose] public section
+
 /-- An even natural number that is a sum of two primes.
 Verbatim copy of `GoldbachNumber` in `Challenge.lean` (kept in sync).
 `Challenge.lean` stands alone for the Palomar layout and is not imported
