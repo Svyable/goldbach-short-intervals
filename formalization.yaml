@@ -1,0 +1,14 @@
+problem: Goldbach numbers in short intervals (Chirre–Hagen, constant 123)
+source: Chirre & Hagen, arXiv:2512.23534 (Dec 2025), Res. Number Theory 12 (2026) art. 82, Theorem 1 (refereed)
+statement: Assuming RH, for every real x ≥ 2 there is an even integer in (x, x + 123 log^2 x] that is a sum of two primes.
+status: scaffolded, 2026-12-08 (Burner 3GM)
+sorry_count: 4
+proved_lemmas:
+  - interval_nonempty (pure real analysis; Lean check pending — cell may starve it)
+hypotheses:
+  - SelbergIntegralBound (PLACEHOLDER def, sorry by design; exact §4 statement not yet transcribed)
+  - RiemannHypothesis (discharged by the lsernau/grh-lean import: LFunction_ne_zero_of_half_lt_re; machine-verified, no human end-to-end read, Dirichlet-only, Clay still lists RH unsolved)
+blocker: explicit formula for psi(x) under RH + zero counting N(T) + Selberg-integral estimates — none in Mathlib. Same analytic core as 770/985/695/462.
+novelty: N1 (new explicit constant 123; the log^2 x order was known, the constant is new)
+toolchain: leanprover/lean4:v4.35.0-rc2
+notes: Do NOT use the Hexagon/Vynohradov-Hubbard constant-1 version (AI-generated, author has not independently verified the analytic proofs). Chirre-Hagen 123 is the trustworthy version.
