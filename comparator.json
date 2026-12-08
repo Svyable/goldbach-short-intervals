@@ -1,0 +1,1 @@
+{"challenge_module":"Challenge","definition_names":["GoldbachNumber"],"permitted_axioms":["propext","Quot.sound","Classical.choice"],"solution_module":"Solution","theorem_names":["goldbach_in_short_interval"]}
