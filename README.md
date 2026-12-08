@@ -22,7 +22,10 @@ bound) is the missing Mathlib core — the same core blocking
 `research/CHD-LOWER-BOUND.md` for the three gaps (covering argument,
 leftmost-set principle, θ-integrability). The range condition
 `δ ≤ 10⁻¹³` for `x ≥ 1.1·10¹⁸` is taken as a hypothesis (tight numerical
-log estimate, no short Mathlib proof). CI is the checker.
+log estimate, no short Mathlib proof). CI is green on draft PR #1
+(commit 562e39c): `lake build` passes, no sorry in `Solution.lean`,
+`goldbach_of_selberg` and `assembly_contradiction` depend only on the
+standard axioms `[propext, Classical.choice, Quot.sound]`.
 
 **Honesty:** everything here is conditional on the machine-verified
 Dirichlet-GRH import; no human has read the Nov 20 archive end-to-end;

@@ -1,7 +1,7 @@
 problem: Goldbach numbers in short intervals (Chirre–Hagen, constant 123)
 source: Chirre & Hagen, arXiv:2512.23534 (Dec 2025), Res. Number Theory 12 (2026) art. 82, Theorem 1 (refereed)
 statement: Assuming RH, for every real x ≥ 2 there is an even integer in (x, x + 123 log^2 x] that is a sum of two primes.
-status: conditional assembly formalized, 2026-12-08 (Burner 3G1b); CI check pending
+status: conditional assembly formalized, 2026-12-08 (Burner 3G1b); CI green on draft PR #1 (commit 562e39c, runs 48132085945/48132098207); goldbach_of_selberg + assembly_contradiction axiom-clean [propext, Classical.choice, Quot.sound]
 sorry_count: 1
 proved_lemmas:
   - interval_nonempty (pure real analysis)
