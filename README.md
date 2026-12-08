@@ -8,13 +8,24 @@ v4.35.0-rc2. No repo, no PR, no submission.
 every real x ≥ 2 there is an even integer in (x, x + 123 log²x] that is
 a sum of two primes. The word "Goldbach" in the statement is the gasp.
 
-**Status:** 1 lemma proved (`interval_nonempty`, pure real analysis),
-4 sorries (incl. the placeholder def). The analytic input (explicit formula for ψ(x) under RH +
-zero counting + Selberg-integral bound) is the missing Mathlib core —
-the same core blocking 770/985/695/462. The assembly is stated as
-`goldbach_of_selberg` (from a precisely stated Selberg-bound hypothesis);
-the hypothesis's exact constants must still be fixed against §4 of the
-paper before assembly work begins.
+**Status (Dec 8, Burner 3G1b):** the §1 transcription is applied
+(`SelbergThetaBound` = Theorem 3, `SelbergPsiBound` = Theorem 2, both
+exact, RH-labelled, as Prop-valued definitions — no sorry), and the
+conditional assembly is formalized: `constant_122_75`,
+`h_le_x`, `small_x_goldbach`, `assembly_contradiction`,
+`goldbach_of_selberg` — all sorry-free in `Solution.lean`. Only 1 sorry
+remains, the Challenge statement itself (by design). The analytic input
+(explicit formula for ψ(x) under RH + zero counting + Selberg-integral
+bound) is the missing Mathlib core — the same core blocking
+770/985/695/462. The CHD §4 lower bound is transcribed exactly
+(`NoGoldbachLowerBound`) but not proved — see
+`research/CHD-LOWER-BOUND.md` for the three gaps (covering argument,
+leftmost-set principle, θ-integrability). The range condition
+`δ ≤ 10⁻¹³` for `x ≥ 1.1·10¹⁸` is taken as a hypothesis (tight numerical
+log estimate, no short Mathlib proof). CI is green on draft PR #1
+(commit 562e39c): `lake build` passes, no sorry in `Solution.lean`,
+`goldbach_of_selberg` and `assembly_contradiction` depend only on the
+standard axioms `[propext, Classical.choice, Quot.sound]`.
 
 **Honesty:** everything here is conditional on the machine-verified
 Dirichlet-GRH import; no human has read the Nov 20 archive end-to-end;

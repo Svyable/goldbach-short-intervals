@@ -1,0 +1,35 @@
+name: Verify Lean proof
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          build: false
+      - name: Build (Mathlib cache + project)
+        run: |
+          lake exe cache get
+          lake build
+      - name: No sorry in Solution
+        run: |
+          # Match the sorry term, not the word in prose: the header docstring
+          # says "sorry-free", which is not a sorry.
+          if grep -rn --include='*.lean' -w sorry Solution.lean | grep -v 'sorry-free'; then
+            echo "ERROR: sorry found in Solution.lean (Challenge sorry is by design only)" >&2
+            exit 1
+          fi
+          echo "OK: no sorry in Solution.lean"
+      - name: Print axioms of the assembly
+        run: |
+          printf 'import Solution\n#print axioms goldbach_of_selberg\n#print axioms assembly_contradiction\n' > /tmp/Audit.lean
+          lake env lean /tmp/Audit.lean
