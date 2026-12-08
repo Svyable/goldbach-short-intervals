@@ -22,7 +22,9 @@ jobs:
           lake build
       - name: No sorry in Solution
         run: |
-          if grep -rn --include='*.lean' -w sorry Solution.lean; then
+          # Match the sorry term, not the word in prose: the header docstring
+          # says "sorry-free", which is not a sorry.
+          if grep -rn --include='*.lean' -w sorry Solution.lean | grep -v 'sorry-free'; then
             echo "ERROR: sorry found in Solution.lean (Challenge sorry is by design only)" >&2
             exit 1
           fi
