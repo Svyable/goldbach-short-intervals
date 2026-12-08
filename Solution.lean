@@ -1,7 +1,7 @@
 module
 
-import Mathlib
-import Challenge
+public import Mathlib
+public import Challenge
 
 /-!
 # Solution — Goldbach numbers in short intervals, constant 123
@@ -160,7 +160,8 @@ theorem h_le_x {x : ℝ} (hx : 11 * 10 ^ 17 ≤ x) :
     norm_num
   have hsq : (Real.log x) ^ 2 < 16 * x ^ (1 / 2 : ℝ) := by
     have h4 : (Real.log x) ^ 2 < (4 * x ^ (1 / 4 : ℝ)) ^ 2 :=
-      pow_lt_pow_left₀ (Real.log_nonneg (by linarith : (1:ℝ) ≤ x)) hlog (by norm_num)
+      pow_lt_pow_left₀ hlog (Real.log_nonneg (by linarith : (1:ℝ) ≤ x))
+        (by norm_num : (2 : ℕ) ≠ 0)
     rw [mul_pow, h3] at h4
     norm_num at h4
     exact h4
@@ -206,7 +207,7 @@ theorem small_x_goldbach (hV : GoldbachVerifiedTo (4 * 10 ^ 18))
     linarith [hm_le, hx0, h4]
   · have hodd : Odd m := Nat.not_even_iff_odd.mp hE
     have hE2 : Even (m + 1) := hodd.add_one
-    refine ⟨m + 1, hE2, by linarith [hm_gt], by linarith [hm_le], ?_⟩
+    refine ⟨m + 1, hE2, by push_cast; linarith [hm_gt], by push_cast; linarith [hm_le], ?_⟩
     apply hV (m + 1) hE2
     push_cast
     have h4 : (11:ℝ) * 10 ^ 17 + 2 ≤ 4 * 10 ^ 18 := by norm_num
@@ -234,7 +235,7 @@ theorem assembly_contradiction
     exact (Real.lt_log_iff_exp_lt hxpos).mpr hexp
   have hlogpos : (0:ℝ) < Real.log x := by linarith
   have hlog2sq : (1:ℝ) < (Real.log x) ^ 2 := by
-    have h := pow_lt_pow_left₀ hlogpos.le hlog1 (two_ne_zero)
+    have h := pow_lt_pow_left₀ hlog1 hlogpos.le (two_ne_zero)
     simpa using h
   set δ : ℝ := (122.75 * (Real.log x) ^ 2) / (2 * x) with hδ
   have hδpos : (0:ℝ) < δ := by
@@ -247,7 +248,6 @@ theorem assembly_contradiction
     have hdx : x * δ = 122.75 * (Real.log x) ^ 2 / 2 := by
       rw [hδ]
       field_simp
-      ring
     rw [hdx]
     have h2 : (122.75:ℝ) * 1 < 122.75 * (Real.log x) ^ 2 :=
       mul_lt_mul_of_pos_left hlog2sq (by norm_num)
@@ -269,7 +269,7 @@ theorem assembly_contradiction
     · exact hx2
     · have h1 : (1:ℝ) < 122.75 * (Real.log x) ^ 2 := by
         have h2 := mul_lt_mul_of_pos_left hlog2sq (by norm_num : (0:ℝ) < 122.75)
-        simpa using h2
+        linarith
       linarith
     · exact h_le_x hx
     · norm_num
@@ -304,12 +304,11 @@ theorem assembly_contradiction
           = (2.5571 * (Real.log x) ^ 2) * (δ * x ^ 2) := by ring
       rw [e1, e2] at h1
       exact h1
-    exact (mul_lt_mul_right (show (0:ℝ) < δ * x ^ 2 by positivity)).mp h1'
+    exact lt_of_mul_lt_mul_right h1' (le_of_lt (show (0:ℝ) < δ * x ^ 2 by positivity))
   -- Substitute `δ * x = 122.75 * log²x / 2` and divide by `log²x`.
   have hdx : δ * x = 122.75 * (Real.log x) ^ 2 / 2 := by
     rw [hδ]
     field_simp
-    ring
   rw [hdx] at h2
   have h4 : (122.75 * (1 / 8 - (1 / 10 ^ 13 : ℝ) ^ 3) / 6) * (Real.log x) ^ 2 <
       2.5571 * (Real.log x) ^ 2 := by
@@ -347,7 +346,7 @@ theorem goldbach_of_selberg
         (Real.log_le_log_iff (by norm_num) (by linarith)).mpr hx
       have hlt : (0.6931471803:ℝ) < Real.log x := lt_of_lt_of_le hlog2 hlogx
       have hsq : (0.6931471803:ℝ) ^ 2 < (Real.log x) ^ 2 :=
-        pow_lt_pow_left₀ (by norm_num) hlt (by norm_num)
+        pow_lt_pow_left₀ hlt (by norm_num) (by norm_num : (2 : ℕ) ≠ 0)
       nlinarith [hsq]
     linarith [hn_le, h2]
   · push_neg at hx0
