@@ -1,14 +1,24 @@
 problem: Goldbach numbers in short intervals (Chirre–Hagen, constant 123)
 source: Chirre & Hagen, arXiv:2512.23534 (Dec 2025), Res. Number Theory 12 (2026) art. 82, Theorem 1 (refereed)
 statement: Assuming RH, for every real x ≥ 2 there is an even integer in (x, x + 123 log^2 x] that is a sum of two primes.
-status: scaffolded, 2026-12-08 (Burner 3GM)
-sorry_count: 4
+status: conditional assembly formalized, 2026-12-08 (Burner 3G1b); CI check pending
+sorry_count: 1
 proved_lemmas:
-  - interval_nonempty (pure real analysis; Lean check pending — cell may starve it)
+  - interval_nonempty (pure real analysis)
+  - constant_122_75 (2.5571 < 122.75 * (1/8 - 10^-39) / 6 and 122.75 < 123; norm_num)
+  - h_le_x (122.75 log^2 x <= x for x >= 1.1e18, via log x < 4 x^(1/4))
+  - small_x_goldbach (Goldbach verified to 4e18 gives a Goldbach number in (x, x+2] for 2 <= x < 1.1e18)
+  - assembly_contradiction (from Selberg sub-interval bound + no-Goldbach lower bound, delta = 122.75 log^2 x / (2x), a = 1e-13, contradiction for x >= 1.1e18)
+  - goldbach_of_selberg (conditional assembly: (i) + (ii) + (iii) + range condition => Theorem 1)
 hypotheses:
-  - SelbergIntegralBound (PLACEHOLDER def, sorry by design; exact §4 statement not yet transcribed)
+  - SelbergThetaBound (Chirre-Hagen Theorem 3, §4, transcribed exactly; RH-labelled; unproved — explicit-formula core missing)
+  - SelbergPsiBound (Chirre-Hagen Theorem 2, §3, transcribed exactly; RH-labelled; unproved)
+  - SelbergSubBound (Chirre-Hagen (5.1), sub-interval form of Theorem 3; restriction needs theta-step-function integrability — noted gap)
+  - NoGoldbachLowerBound (Cully-Hugill-Dudek §4 lower bound, transcribed exactly; proof needs covering argument + leftmost-set principle + theta-integrability — see research/CHD-LOWER-BOUND.md)
+  - GoldbachVerifiedTo (4e18) (computation; decide over 4e18 not feasible)
+  - range condition: delta = 122.75 log^2 x / (2x) <= 1e-13 for x >= 1.1e18 (tight numerical log estimate; no short Mathlib proof — taken as hypothesis)
   - RiemannHypothesis (discharged by the lsernau/grh-lean import: LFunction_ne_zero_of_half_lt_re; machine-verified, no human end-to-end read, Dirichlet-only, Clay still lists RH unsolved)
-blocker: explicit formula for psi(x) under RH + zero counting N(T) + Selberg-integral estimates — none in Mathlib. Same analytic core as 770/985/695/462.
+blocker: explicit formula for psi(x) under RH + zero counting N(T) + Selberg-integral estimates — none in Mathlib. Same analytic core as 770/985/695/462. Also: mpmath step I_2 <= 34794.8 (§4.2.1) has no verified counterpart.
 novelty: N1 (new explicit constant 123; the log^2 x order was known, the constant is new)
 toolchain: leanprover/lean4:v4.35.0-rc2
 notes: Do NOT use the Hexagon/Vynohradov-Hubbard constant-1 version (AI-generated, author has not independently verified the analytic proofs). Chirre-Hagen 123 is the trustworthy version.
